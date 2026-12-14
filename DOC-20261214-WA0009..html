@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Megala – Web Developer Portfolio</title>
+  <meta name="description" content="Get in touch with Megala using the accessible contact form.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://megala75397-star.github.io/portfolio/contact.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <a class="logo" href="index.html" aria-label="Megala – home">Megala</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+    <h1>Contact Me</h1>
+    <p>Fields marked <span class="required" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+    <div id="form-status" class="form-status" role="status" aria-live="polite" hidden>
+      Thank you! Your message has been sent.
+    </div>
+
+    <form id="contact-form" action="#" method="post" novalidate aria-labelledby="form-title">
+      <h2 id="form-title" class="visually-hidden">Contact form</h2>
+      <fieldset>
+        <legend>Your details</legend>
+
+        <div class="field">
+          <label for="name">Full name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+          <p id="name-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-hint email-error">
+          <p id="email-hint" class="hint">Example: name@example.com</p>
+          <p id="email-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="general">General enquiry</option>
+            <option value="project">Project work</option>
+            <option value="feedback">Feedback</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required aria-required="true" aria-describedby="message-error"></textarea>
+          <p id="message-error" class="error-msg" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="button">Send message</button>
+    </form>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; 2026 Megala. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const rules = {
+      name:    v => v.trim() ? '' : 'Please enter your full name.',
+      email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address.',
+      message: v => v.trim().length >= 10 ? '' : 'Message must be at least 10 characters.'
+    };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let firstInvalid = null;
+      Object.keys(rules).forEach(id => {
+        const input = document.getElementById(id);
+        const msg = rules[id](input.value);
+        document.getElementById(id + '-error').textContent = msg;
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg && !firstInvalid) firstInvalid = input;
+      });
+      if (firstInvalid) { firstInvalid.focus(); status.hidden = true; return; }
+      status.hidden = false;
+      form.reset();
+      status.focus();
+    });
+  </script>
+</body>
+</html>

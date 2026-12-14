@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Your Name – Web Developer Portfolio</title>
+  <meta name="description" content="Learn about Your Name: background, education and experience in accessible web development.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/about.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <a class="logo" href="index.html" aria-label="Your Name – home">YourName</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+    <article aria-labelledby="about-title">
+      <h1 id="about-title">About Me</h1>
+      <p>I am a front-end developer who cares about building websites that everyone can use, including people who rely on screen readers and keyboards.</p>
+
+      <section aria-labelledby="edu-title">
+        <h2 id="edu-title">Education</h2>
+        <ul>
+          <li><strong>B.Tech / B.Sc.</strong> – Your College, 2022–2026</li>
+          <li><strong>Web Development Training</strong> – Thiranex</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="exp-title">
+        <h2 id="exp-title">Experience</h2>
+        <p>Add your internships, tasks and freelance work here.</p>
+      </section>
+
+      <figure>
+        <img src="https://placehold.co/400x250?text=My+Photo" width="400" height="250" alt="Placeholder portrait of the portfolio owner">
+        <figcaption>Replace this with your own photo and write a meaningful alt text.</figcaption>
+      </figure>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; 2026 Your Name. All rights reserved.</p>
+  </footer>
+</body>
+</html>
